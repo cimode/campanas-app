@@ -45,3 +45,6 @@ next-env.d.ts
 
 # copied from node_modules by postinstall (MapLibre web worker)
 /public/maplibre/
+
+# original screen recording (229 MB, with audio); the app serves the silent MP4 in public/scrapping/
+/public/automation_video.mov

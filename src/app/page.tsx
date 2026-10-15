@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { screens } from "@/lib/routes";
+import { routes, screens } from "@/lib/routes";
 import { fontCondensed, theme } from "@/lib/theme";
 
 const groups = [
@@ -100,6 +100,40 @@ export default function Hub() {
             </div>
           </section>
         ))}
+
+        <section className="flex flex-col gap-4">
+          <div>
+            <h2 style={{ margin: 0, fontFamily: fontCondensed, fontWeight: 800, fontSize: 28, textTransform: "uppercase" }}>Automatización</h2>
+            <p style={{ margin: "4px 0 0", color: theme.muted, fontSize: 15 }}>Extracción de datos de candidatos desde fuentes públicas.</p>
+          </div>
+          <Link
+            href={routes.scrapping}
+            className="press"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              padding: "16px 18px",
+              borderRadius: 16,
+              background: theme.ink,
+              color: "#FFFFFF",
+              textDecoration: "none",
+              maxWidth: 520,
+            }}
+          >
+            <span
+              style={{ flexShrink: 0, width: 44, height: 44, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: theme.primary }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              <span style={{ fontWeight: 700, fontSize: 16 }}>Scrapping de candidatos</span>
+              <span style={{ fontSize: 13, opacity: 0.8 }}>Video de la automatización</span>
+            </span>
+          </Link>
+        </section>
       </main>
     </div>
   );

@@ -14,6 +14,7 @@ export const routes = {
   callCenter: "/call-center", // ColaAgente.dc.html
   informes: "/informes", // Informe.dc.html
   configuracion: "/configuracion", // AdminConfig.dc.html
+  scrapping: "/scrapping-candidatos", // linked from the hub only
 } as const;
 
 export const screens = [
