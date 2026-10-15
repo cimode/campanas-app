@@ -2,44 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
+import { useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { theme, fontCondensed } from "@/lib/theme";
 import { routes } from "@/lib/routes";
+import { guardarLider, setFlujo } from "@/lib/sesion";
 import { useToast } from "@/components/Toast";
 import { LegalSheet, type LegalDoc } from "../qr/LegalSheet";
-
-const municipiosPorDepartamento: Record<string, string[]> = {
-  Santander: ["Bucaramanga", "Girón", "Floridablanca", "Piedecuesta"],
-  Antioquia: ["Medellín", "Envigado", "Bello", "Itagüí"],
-};
-
-const labelStyle: CSSProperties = {
-  fontSize: 12,
-  fontWeight: 700,
-  textTransform: "uppercase",
-  letterSpacing: "0.06em",
-  color: theme.muted,
-};
-
-const uniqueLabelStyle: CSSProperties = { ...labelStyle, display: "flex", justifyContent: "space-between" };
-
-const fieldStyle: CSSProperties = {
-  height: 48,
-  padding: "0 14px",
-  border: `1.5px solid ${theme.border}`,
-  borderRadius: 12,
-  background: "#FFFFFF",
-  font: "inherit",
-  fontSize: 16,
-  color: theme.ink,
-  minWidth: 0,
-};
-
-/** Selects are border-box by UA default; stretch them across their grid cell. */
-const selectStyle: CSSProperties = { ...fieldStyle, width: "100%", boxSizing: "border-box" };
-
-const col: CSSProperties = { display: "flex", flexDirection: "column", gap: 4 };
-const grid2: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 };
+import { col, fieldStyle, grid2, labelStyle, municipiosPorDepartamento, selectStyle, uniqueLabelStyle } from "./campos";
 
 /** Groups digits like the mockup placeholder: "1 020 304 050". */
 function formatCedula(raw: string) {
@@ -96,6 +65,8 @@ export function RegistroScreen() {
     setSubmitting(true);
     const quien = nombre.trim() ? `, ${nombre.trim()}` : "";
     toast(`Registro creado${quien}. Te enviamos un código por WhatsApp.`, "success");
+    setFlujo("lider");
+    guardarLider({ nombre: `${nombre} ${apellido}`.trim(), municipio });
     router.push(routes.validacion);
   }
 

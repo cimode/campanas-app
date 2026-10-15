@@ -9,8 +9,6 @@ export type Propuesta = {
   imagen?: { src: string; alt: string };
 };
 
-export const AMIGO_NOMBRE_KEY = "amigo:nombre";
-export const AMIGO_DEFAULT = "Carlos Rojas";
 export const AMIGO_ID = "AM-68001-0427";
 export const PARTIDO = "[NOMBRE DEL PARTIDO]";
 

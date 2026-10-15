@@ -6,7 +6,7 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { useToast } from "@/components/Toast";
 import { fontCondensed, theme } from "@/lib/theme";
 import { routes } from "@/lib/routes";
-import { AMIGO_NOMBRE_KEY } from "./perfil/data";
+import { guardarAmigo, setFlujo } from "@/lib/sesion";
 
 // Hardcoded "already in the network" IDs so the duplicate-block state can be demoed.
 const CEDULAS_EN_RED = ["1020304050", "79845120", "52123987"];
@@ -66,7 +66,6 @@ export function Screen() {
   const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
   const [cedula, setCedula] = useState("");
-  const [puesto, setPuesto] = useState("");
   const [terminos, setTerminos] = useState(true);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [sending, setSending] = useState(false);
@@ -95,11 +94,9 @@ export function Screen() {
       return;
     }
     setSending(true);
-    try {
-      sessionStorage.setItem(AMIGO_NOMBRE_KEY, nombre.trim());
-    } catch {
-      // storage blocked: the profile falls back to a sample name
-    }
+    setFlujo("amigo");
+    // Kept so "Convertirse en líder" only asks for what the friend form didn't.
+    guardarAmigo({ nombre: nombre.trim(), email: email.trim(), telefono: telefono.trim(), cedula });
     toast(
       telefono.trim()
         ? `Código enviado por WhatsApp a ${telefono.trim()}`
@@ -301,21 +298,6 @@ export function Screen() {
                 Registro bloqueado: esta cédula ya está en la red.
               </p>
             )}
-          </div>
-          <div style={fieldWrap}>
-            <label htmlFor="puesto" style={labelSplitStyle}>
-              <span>Puesto de votación</span>
-              <span style={{ color: theme.muted, fontWeight: 500, textTransform: "none", letterSpacing: 0 }}>Campo configurado</span>
-            </label>
-            <input
-              id="puesto"
-              type="text"
-              placeholder="Colegio Santander, mesa 12"
-              className="field"
-              value={puesto}
-              onChange={(e) => setPuesto(e.target.value)}
-              style={inputStyle}
-            />
           </div>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 10, paddingTop: 4 }}>
             <input

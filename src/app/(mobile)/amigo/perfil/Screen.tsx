@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { useToast } from "@/components/Toast";
 import { routes } from "@/lib/routes";
+import { iniciales, useAmigo } from "@/lib/sesion";
 import { fontCondensed, theme } from "@/lib/theme";
 import { QrMark } from "../../lider/_components/shared";
-import { AMIGO_DEFAULT, AMIGO_ID, AMIGO_NOMBRE_KEY, candidato, PARTIDO, propuestas } from "./data";
+import { AMIGO_ID, candidato, PARTIDO, propuestas } from "./data";
 
 type WalletKind = "apple" | "google";
 
@@ -34,27 +35,9 @@ const tile: CSSProperties = {
 
 const tileLabel: CSSProperties = { fontFamily: fontCondensed, fontWeight: 800, fontSize: 22, lineHeight: 1, textTransform: "uppercase" };
 
-// The name typed in the friend form survives the WhatsApp step through sessionStorage.
-const subscribe = () => () => {};
-function readNombre() {
-  try {
-    return sessionStorage.getItem(AMIGO_NOMBRE_KEY)?.trim() || AMIGO_DEFAULT;
-  } catch {
-    return AMIGO_DEFAULT;
-  }
-}
-
-function iniciales(nombre: string) {
-  return nombre
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() ?? "")
-    .join("");
-}
-
 export function Screen() {
   const toast = useToast();
-  const nombre = useSyncExternalStore(subscribe, readNombre, () => AMIGO_DEFAULT);
+  const { nombre } = useAmigo();
   const [walletOpen, setWalletOpen] = useState(false);
   const [added, setAdded] = useState<Record<WalletKind, boolean>>({ apple: false, google: false });
   const [loading, setLoading] = useState<WalletKind | null>(null);
@@ -94,7 +77,7 @@ export function Screen() {
           </div>
         </div>
         <Link
-          href={routes.registro}
+          href={routes.liderAmigo}
           className="press"
           style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 48, borderRadius: 12, background: "#FFFFFF", color: theme.ink, textDecoration: "none", fontWeight: 700, fontSize: 16 }}
         >

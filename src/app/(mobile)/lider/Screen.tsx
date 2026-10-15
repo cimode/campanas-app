@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { useToast } from "@/components/Toast";
 import { routes } from "@/lib/routes";
+import { iniciales, useLider } from "@/lib/sesion";
 import { fontCondensed, theme } from "@/lib/theme";
 import { copyText, LEADER_LINK, LEADER_URL, QrMark, RowHoverStyle } from "./_components/shared";
 
@@ -49,6 +50,7 @@ const inputStyle: CSSProperties = {
 
 export function Screen() {
   const toast = useToast();
+  const lider = useLider();
   const [verTodos, setVerTodos] = useState(false);
   const [abierto, setAbierto] = useState<string | null>(null);
   const [paso2, setPaso2] = useState(false);
@@ -103,11 +105,11 @@ export function Screen() {
           <div
             style={{ width: 56, height: 56, borderRadius: "50%", background: "#FFFFFF", color: theme.ink, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: fontCondensed, fontWeight: 800, fontSize: 24, border: "4px solid #15803D", boxSizing: "border-box", flexShrink: 0 }}
           >
-            LR
+            {iniciales(lider.nombre)}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2, flexGrow: 1, minWidth: 0 }}>
-            <span style={{ fontFamily: fontCondensed, fontWeight: 800, fontSize: 26, lineHeight: 1, textTransform: "uppercase" }}>Laura Rincón</span>
-            <span style={{ fontSize: 13, opacity: 0.9 }}>Líder · Bucaramanga · Comuna 5</span>
+            <span style={{ fontFamily: fontCondensed, fontWeight: 800, fontSize: 26, lineHeight: 1, textTransform: "uppercase", overflowWrap: "anywhere" }}>{lider.nombre}</span>
+            <span style={{ fontSize: 13, opacity: 0.9 }}>Líder · {lider.municipio} · Comuna 5</span>
           </div>
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", background: "#15803D", padding: "6px 10px", borderRadius: 999, flexShrink: 0 }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#FFFFFF" }} />

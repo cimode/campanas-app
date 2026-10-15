@@ -13,6 +13,7 @@ import {
 import { useToast } from "@/components/Toast";
 import { fontCondensed, theme } from "@/lib/theme";
 import { routes } from "@/lib/routes";
+import { getFlujo } from "@/lib/sesion";
 
 const LENGTH = 6;
 const RESEND_SECONDS = 30;
@@ -133,8 +134,10 @@ export function Screen() {
       setDigits(DEMO_CODE.split(""));
       toast("Demo: completamos el código por ti.", "info");
     }
-    toast("Número validado. ¡Ya sumas a la meta del líder!", "success");
-    setTimeout(() => router.push(routes.perfilAmigo), 600);
+    // Leaders land on their profile (meta + referidos); friends on the friend profile.
+    const lider = getFlujo() === "lider";
+    toast(lider ? "Número validado. ¡Bienvenido a tu panel de líder!" : "Número validado. ¡Ya sumas a la meta del líder!", "success");
+    setTimeout(() => router.push(lider ? routes.perfil : routes.perfilAmigo), 600);
   }
 
   function resend() {
